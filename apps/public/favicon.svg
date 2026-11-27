@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Sentinel">
+  <!-- The Lockup at tab size: the red accent bar beside the S, on an ink tile. Square, like the system. -->
+  <rect width="32" height="32" fill="#1a1a1a"/>
+  <rect x="7" y="8" width="3" height="16" fill="#e60000"/>
+  <path fill="#ffffff" d="M13 8h12v3H16v3.5h9V24H13v-3h9v-3.5h-9z"/>
+</svg>

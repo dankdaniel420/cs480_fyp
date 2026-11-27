@@ -1,0 +1,12 @@
+fastapi[standard]==0.141.1
+uvicorn[standard]==0.52.4
+azure-storage-blob==12.23.1
+azure-servicebus==7.14.3
+# The versions models/pyod/moe_w1_005_Standard_prc_p99_min1_v2_joint.joblib loads with. scikit-learn
+# doesn't support loading a model pickled by another version, so move these
+# (and monitoring's, which trains the bundles) only together with a retrain.
+pandas==3.0.0
+numpy==2.4.2
+scikit-learn==1.8.0
+joblib==1.5.3
+pyod==3.6.7

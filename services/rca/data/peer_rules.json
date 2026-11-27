@@ -1,0 +1,56 @@
+{
+  "built_at": "2026-09-22T03:47:31.374143+00:00",
+  "source_file": "fe54202b-3monts.csv",
+  "metric": "Avg_CPU",
+  "threshold": 80.0,
+  "grid_minutes": 15,
+  "rules": [
+    {
+      "site": "ldn",
+      "trigger_host": "3837.ldn.domain.net",
+      "peers": [
+        "1605.ldn.domain.net",
+        "4232.ldn.domain.net",
+        "4595.ldn.domain.net"
+      ],
+      "horizon_minutes": 15,
+      "train_cases": 36,
+      "train_rate": 0.139,
+      "train_lift": 2.16,
+      "test_cases": 17,
+      "test_rate": 0.529,
+      "test_lift": 8.09
+    },
+    {
+      "site": "stm",
+      "trigger_host": "7615.stm.domain.net",
+      "peers": [
+        "2138.stm.domain.net",
+        "3937.stm.domain.net"
+      ],
+      "horizon_minutes": 60,
+      "train_cases": 31,
+      "train_rate": 0.581,
+      "train_lift": 7.26,
+      "test_cases": 17,
+      "test_rate": 0.588,
+      "test_lift": 7.34
+    },
+    {
+      "site": "ldn",
+      "trigger_host": "4232.ldn.domain.net",
+      "peers": [
+        "1605.ldn.domain.net",
+        "3837.ldn.domain.net",
+        "4595.ldn.domain.net"
+      ],
+      "horizon_minutes": 60,
+      "train_cases": 79,
+      "train_rate": 0.253,
+      "train_lift": 1.79,
+      "test_cases": 14,
+      "test_rate": 0.286,
+      "test_lift": 1.95
+    }
+  ]
+}

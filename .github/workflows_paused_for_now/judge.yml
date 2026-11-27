@@ -1,0 +1,166 @@
+name: Judge service
+
+# Lint, test and e2e services/judge, nothing else.
+# Runs on every push/PR but skips its jobs unless the folder changed: a
+# skipped job still reports, so a required check never sits pending. If
+# change detection itself fails, the jobs run rather than skip, so a broken
+# filter can't pass as green. Job names are unique across workflows because
+# required checks match on the job name alone.
+on:
+  pull_request:
+    branches:
+      - master
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# paths-filter lists a PR's files through the API on pull_request events.
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      judge: ${{ steps.filter.outputs.judge }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Filter paths
+        id: filter
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            judge:
+              - .github/workflows/judge.yml
+              - pyproject.toml
+              - docker-compose.yml
+              - services/judge/**
+              - infra/local/judge/**
+              - tests/e2e/conftest.py
+              - tests/e2e/test_judge_e2e.py
+
+  lint:
+    name: Judge lint
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.judge != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Run ruff (lint)
+        run: ruff check services/judge
+
+      - name: Run ruff (format check)
+        run: ruff format --check services/judge
+
+  test:
+    name: Judge test
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.judge != 'false' }}
+    runs-on: ubuntu-latest
+    env:
+      # Opts the Postgres repository tests in; without it they skip. The
+      # tests create the judge_test database themselves.
+      TEST_DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/judge_test
+
+    services:
+      postgres:
+        image: postgres:18.6-alpine3.24
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install pytest-cov -r services/judge/requirements.txt
+
+      - name: Run tests
+        run: pytest --maxfail=1 --disable-warnings -q --cov=services/judge/app --cov-report=term --cov-report=markdown-append:"$GITHUB_STEP_SUMMARY" services/judge/tests
+
+  # Insecure patterns in the code (bandit, medium severity and up) and known
+  # CVEs in the versions it pins (pip-audit). Nothing is built or run.
+  security:
+    name: Judge security
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.judge != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install scanners
+        run: pip install bandit pip-audit
+
+      - name: Scan code (bandit)
+        run: bandit -r services/judge -ll
+
+      - name: Audit dependencies (pip-audit)
+        run: pip-audit -r services/judge/requirements.txt
+
+  # The real containers over HTTP, on the ports docker-compose publishes.
+  # Only after lint and test pass: no point building the stack otherwise.
+  e2e:
+    name: Judge E2E
+    needs: [changes, lint, test]
+    if: ${{ !cancelled() && needs.lint.result == 'success' && needs.test.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install test client
+        run: pip install pytest httpx
+
+      - name: Start the stack
+        run: docker compose up -d --build redis judge-postgres judge
+
+      - name: Run end-to-end tests
+        run: pytest --disable-warnings -q tests/e2e/test_judge_e2e.py
+
+      - name: Container logs
+        if: failure()
+        run: docker compose logs --no-color --tail 200
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

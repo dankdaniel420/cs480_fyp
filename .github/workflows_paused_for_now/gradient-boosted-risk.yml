@@ -1,0 +1,113 @@
+name: Gradient boosted risk
+
+# Lint and test ml/gradient-boosted-risk, nothing else.
+# Runs on every push/PR but skips its jobs unless the folder changed: a
+# skipped job still reports, so a required check never sits pending. If
+# change detection itself fails, the jobs run rather than skip, so a broken
+# filter can't pass as green. Job names are unique across workflows because
+# required checks match on the job name alone.
+on:
+  pull_request:
+    branches:
+      - master
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# paths-filter lists a PR's files through the API on pull_request events.
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      ml: ${{ steps.filter.outputs.ml }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # pyproject.toml is this package's own manifest, not just ruff config.
+      - name: Filter paths
+        id: filter
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            ml:
+              - .github/workflows/gradient-boosted-risk.yml
+              - pyproject.toml
+              - requirements.txt
+              - ml/gradient-boosted-risk/**
+
+  lint:
+    name: Risk model lint
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.ml != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Run ruff (lint)
+        run: ruff check ml/gradient-boosted-risk
+
+      - name: Run ruff (format check)
+        run: ruff format --check ml/gradient-boosted-risk
+
+  test:
+    name: Risk model test
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.ml != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      # Editable-install the root package so `gradient_boosted_risk` (and its
+      # tests, which import it) resolve without a manual PYTHONPATH.
+      - name: Install dependencies
+        run: pip install pytest -e .
+
+      - name: Run tests
+        run: pytest --maxfail=1 --disable-warnings -q ml/gradient-boosted-risk
+
+  # Insecure patterns in the code (bandit, medium severity and up) and known
+  # CVEs in the versions it pins (pip-audit). Nothing is built or run.
+  security:
+    name: Risk model security
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.ml != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install scanners
+        run: pip install bandit pip-audit
+
+      - name: Scan code (bandit)
+        run: bandit -r ml/gradient-boosted-risk -ll
+
+      - name: Audit dependencies (pip-audit)
+        run: pip-audit .

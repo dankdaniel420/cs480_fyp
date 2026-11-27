@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Sentinel design system — tokens mirror https://claude.ai/artifact/9Efn8XtJUrg9VSoPNHKfFv (see design.md). */
+@theme {
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-panel: #e9eae3;
+  --color-rule: #bfbfbf;
+  --color-line: #8c8c8c;
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #5c5c5a;
+  --color-ink-subtle: #767676;
+  --color-on-ink: #ffffff;
+  --color-ink-hover: #3a3a3a;
+  --color-red: #e60000;
+  --color-red-strong: #bd0013;
+  --color-red-ink: #bd0013;
+  --color-focus-ring: #e60000;
+  --color-critical: #a3000f;
+  --color-critical-surface: #fbe9e9;
+  --color-warning: #8a4b00;
+  --color-warning-surface: #fbf1e1;
+  --color-positive: #3f6b1f;
+  --color-positive-surface: #ecf2e3;
+  --color-info: #2f5596;
+  --color-info-surface: #eaf0f8;
+  --color-chart-line: #e60000; /* UBS primary red: every chart's observed series */
+  --color-chart-bar: #cac8b9;
+  --color-chart-highlight: #bd0013;
+  --color-chart-band: #e9eae3;
+  --color-chart-anomaly-region: rgba(189, 0, 19, 0.08);
+  --color-chart-window: rgba(20, 20, 20, 0.05); /* reference span on a chart, e.g. the warning window */
+  --color-overlay: rgba(20, 20, 20, 0.4);
+  --color-scrollbar: #a9a9a2;
+  --color-scrollbar-hover: #767676;
+  --radius-sm: 2px;
+  --font-sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Screen only: a printed page is always light, whatever the theme. */
+@media screen {
+  :root.dark { --color-canvas: #141414; --color-surface: #1c1c1b; --color-panel: #2a2a26; --color-rule: #3d3d39; --color-line: #7a7a74; --color-ink: #f2f2ef; --color-ink-muted: #b4b4ad; --color-ink-subtle: #8f8f88; --color-on-ink: #141414; --color-ink-hover: #d6d6d1; --color-red-ink: #ff7a70; --color-chart-highlight: #ff7a70; --color-focus-ring: #ff4d4d; --color-critical: #ff8f85; --color-critical-surface: #3d1714; --color-warning: #f2b766; --color-warning-surface: #35270f; --color-positive: #9cc77a; --color-positive-surface: #1f2b15; --color-info: #9dbdf0; --color-info-surface: #17233a; --color-chart-line: #e60000; --color-chart-bar: #6b6a5e; --color-chart-band: #2a2a26; --color-chart-anomaly-region: rgba(255, 122, 112, 0.16); --color-chart-window: rgba(242, 242, 239, 0.07); --color-scrollbar: #55554f; --color-scrollbar-hover: #8f8f88; }
+}
+
+:root.theme-switching,
+:root.theme-switching *,
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@layer base {
+  * {
+    @apply border-rule;
+    scrollbar-color: var(--color-scrollbar) var(--color-canvas);
+    scrollbar-width: thin;
+  }
+
+  html {
+    @apply bg-canvas;
+    color-scheme: light;
+    /* Always show the scrollbar track so short and tall pages line up, and so
+       the viewport width never changes when a Radix popup locks scrolling. */
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+  }
+
+  /* Radix popups lock the page through react-remove-scroll, which hides the
+     scrollbar and adds `margin-right: <scrollbar>` to body to compensate. The
+     rules above already reserve that space, so the extra margin shifted the
+     whole page ~10px left on every dropdown. Outrank it: both declarations are
+     !important, so this one needs the higher specificity of `html body`. */
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    /* It also sets body `overflow: hidden`. With html's overflow-y already
+       `scroll`, that no longer reaches the viewport, so body became its own
+       scroll container and the sticky Topbar snapped to the document top
+       while a dropdown was open. Wheel and touch stay locked: react-remove-scroll
+       blocks them with its own listeners. */
+    overflow: visible !important;
+  }
+
+  html.dark { color-scheme: dark; }
+  body { @apply m-0 min-w-80 bg-canvas font-sans text-sm text-ink antialiased; }
+  button, input, textarea, select { font: inherit; }
+
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-track { @apply bg-canvas; }
+  *::-webkit-scrollbar-thumb {
+    @apply rounded-sm bg-scrollbar;
+    border: 2px solid var(--color-canvas);
+  }
+  *::-webkit-scrollbar-thumb:hover { @apply bg-scrollbar-hover; }
+}
+
+@layer components {
+  .icon-button { @apply inline-grid size-10 cursor-pointer place-items-center rounded-sm text-ink-muted hover:bg-panel hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring; }
+  .input { @apply h-10 w-full rounded-sm border border-line bg-surface px-3 text-sm font-normal text-ink outline-none placeholder:text-ink-subtle focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring aria-invalid:border-critical; }
+  /* The `label` text style: the line above a page title, section names. Sentence case, never uppercase. */
+  .eyebrow { @apply text-xs font-semibold text-ink-muted; }
+  .menu-content { @apply z-50 min-w-48 rounded-sm border border-rule bg-surface p-1 outline-none; }
+  .menu-label { @apply px-3 pt-2 pb-1 text-xs font-semibold text-ink-muted; }
+  .menu-item { @apply flex h-9 cursor-pointer items-center gap-2 rounded-sm px-3 text-sm text-ink outline-none select-none data-highlighted:bg-panel; }
+  .tooltip-content { @apply z-50 rounded-sm bg-ink px-2 py-1 text-xs font-semibold text-canvas; }
+  /* Nav item: active page gets ink text and the red accent bar (NavLink sets aria-current="page"). */
+  .sidebar-link { @apply relative flex h-10 cursor-pointer items-center gap-3 px-4 text-sm text-ink-muted hover:bg-panel hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring aria-[current=page]:font-semibold aria-[current=page]:text-ink aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-2 aria-[current=page]:before:left-0 aria-[current=page]:before:w-[3px] aria-[current=page]:before:bg-red; }
+  /* Ruled data table: ink rule under the header, hairlines between rows, no outer box. */
+  .data-table { @apply w-full border-collapse text-sm tabular-nums; }
+  .data-table th { @apply border-b border-ink px-3 py-2 text-left text-xs font-semibold text-ink-muted; }
+  .data-table td { @apply border-b border-rule px-3 py-3; }
+  .data-table tbody tr:hover { @apply bg-panel; }
+}
+
+/* The report, printed or saved as a PDF: A4, no shell, one summary page. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, html.dark { color-scheme: light; overflow: visible; font-size: 85%; print-color-adjust: exact; }
+  .data-table td { padding-block: 4px; }
+  .data-table tr { break-inside: avoid; }
+  .report-section, .chart-figure { break-inside: avoid; }
+  .report-summary { break-after: page; }
+}

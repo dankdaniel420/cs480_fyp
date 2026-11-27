@@ -1,0 +1,25 @@
+{
+  "n_offline_host_service_pairs": 4,
+  "n_observed_onsets": 2,
+  "results": [
+    {
+      "experiment": "random 70/30 split (all hosts seen in training)",
+      "roc_auc": 0.9988,
+      "pr_auc": 0.9865,
+      "prevalence": 0.0975
+    },
+    {
+      "experiment": "leave-site-out: test on hkg",
+      "roc_auc": 0.4333,
+      "pr_auc": 0.1598,
+      "prevalence": 0.1741
+    },
+    {
+      "experiment": "leave-site-out: test on zur",
+      "roc_auc": 0.5,
+      "pr_auc": 0.9918,
+      "prevalence": 0.9918
+    }
+  ],
+  "conclusion": "Insufficient failure events to train or validate a supervised outage model. Use as a qualitative case study instead."
+}

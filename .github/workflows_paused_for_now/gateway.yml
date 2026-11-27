@@ -1,0 +1,167 @@
+name: API gateway
+
+# Lint, test and e2e services/gateway, nothing else.
+# Runs on every push/PR but skips its jobs unless the folder changed: a
+# skipped job still reports, so a required check never sits pending. If
+# change detection itself fails, the jobs run rather than skip, so a broken
+# filter can't pass as green. Job names are unique across workflows because
+# required checks match on the job name alone.
+on:
+  pull_request:
+    branches:
+      - master
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# paths-filter lists a PR's files through the API on pull_request events.
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      gateway: ${{ steps.filter.outputs.gateway }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Filter paths
+        id: filter
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            gateway:
+              - .github/workflows/gateway.yml
+              - pyproject.toml
+              - docker-compose.yml
+              - services/gateway/**
+              - infra/local/gateway/**
+              - tests/e2e/conftest.py
+              - tests/e2e/test_gateway_e2e.py
+
+  lint:
+    name: Gateway lint
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.gateway != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Run ruff (lint)
+        run: ruff check services/gateway
+
+      - name: Run ruff (format check)
+        run: ruff format --check services/gateway
+
+  test:
+    name: Gateway test
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.gateway != 'false' }}
+    runs-on: ubuntu-latest
+    env:
+      # The suite creates and migrates this scratch database with Alembic.
+      TEST_POSTGRES_DSN: postgresql+psycopg://postgres:postgres@localhost:5432/anomaly_gateway_test
+      TEST_POSTGRES_ADMIN_DSN: postgresql+psycopg://postgres:postgres@localhost:5432/postgres
+
+    services:
+      postgres:
+        image: postgres:18.6-alpine3.24
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install pytest-cov -r services/gateway/requirements.txt
+
+      - name: Run tests
+        run: pytest --maxfail=1 --disable-warnings -q --cov=services/gateway/app --cov-report=term --cov-report=markdown-append:"$GITHUB_STEP_SUMMARY" services/gateway/tests
+
+  # Insecure patterns in the code (bandit, medium severity and up) and known
+  # CVEs in the versions it pins (pip-audit). Nothing is built or run.
+  security:
+    name: Gateway security
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.gateway != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install scanners
+        run: pip install bandit pip-audit
+
+      - name: Scan code (bandit)
+        run: bandit -r services/gateway -ll
+
+      - name: Audit dependencies (pip-audit)
+        run: pip-audit -r services/gateway/requirements.txt
+
+  # The real containers over HTTP, on the ports docker-compose publishes.
+  # Only after lint and test pass: no point building the stack otherwise.
+  e2e:
+    name: Gateway E2E
+    needs: [changes, lint, test]
+    if: ${{ !cancelled() && needs.lint.result == 'success' && needs.test.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install test client
+        run: pip install pytest httpx
+
+      # judge and data are here because the suite checks the gateway's proxies.
+      - name: Start the stack
+        run: docker compose up -d --build gateway-postgres gateway notifier judge data
+
+      - name: Run end-to-end tests
+        run: pytest --disable-warnings -q tests/e2e/test_gateway_e2e.py
+
+      - name: Container logs
+        if: failure()
+        run: docker compose logs --no-color --tail 200
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

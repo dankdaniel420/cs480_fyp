@@ -1,0 +1,83 @@
+/* Sentinel — generated from tokens.json */
+:root, [data-theme="light"] {
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --panel: #e9eae3;
+  --rule: #bfbfbf;
+  --line: #8c8c8c;
+  --ink: #1a1a1a;
+  --ink-muted: #5c5c5a;
+  --ink-subtle: #767676;
+  --on-ink: #ffffff;
+  --ink-hover: #3a3a3a;
+  --red: #e60000;
+  --red-strong: #bd0013;
+  --red-ink: #bd0013;
+  --focus-ring: #e60000;
+  --critical: #a3000f;
+  --critical-surface: #fbe9e9;
+  --warning: #8a4b00;
+  --warning-surface: #fbf1e1;
+  --positive: #3f6b1f;
+  --positive-surface: #ecf2e3;
+  --info: #2f5596;
+  --info-surface: #eaf0f8;
+  --chart-line: #e60000;
+  --chart-bar: #cac8b9;
+  --chart-highlight: var(--red-strong);
+  --chart-band: var(--panel);
+  --chart-anomaly-region: rgba(189, 0, 19, 0.08);
+  --chart-window: rgba(20, 20, 20, 0.05);
+  --overlay: rgba(20, 20, 20, 0.4);
+}
+[data-theme="dark"] {
+  --canvas: #141414;
+  --surface: #1c1c1b;
+  --panel: #2a2a26;
+  --rule: #3d3d39;
+  --line: #7a7a74;
+  --ink: #f2f2ef;
+  --ink-muted: #b4b4ad;
+  --ink-subtle: #8f8f88;
+  --on-ink: #141414;
+  --ink-hover: #d6d6d1;
+  --red: #e60000;
+  --red-strong: #bd0013;
+  --red-ink: #ff7a70;
+  --focus-ring: #ff4d4d;
+  --critical: #ff8f85;
+  --critical-surface: #3d1714;
+  --warning: #f2b766;
+  --warning-surface: #35270f;
+  --positive: #9cc77a;
+  --positive-surface: #1f2b15;
+  --info: #9dbdf0;
+  --info-surface: #17233a;
+  --chart-line: #e60000;
+  --chart-bar: #6b6a5e;
+  --chart-highlight: #ff7a70;
+  --chart-band: var(--panel);
+  --chart-anomaly-region: rgba(255, 122, 112, 0.16);
+  --chart-window: rgba(242, 242, 239, 0.07);
+  --overlay: rgba(20, 20, 20, 0.4);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-0: 0;
+  --radius-sm: 2px;
+  --radius-full: 9999px;
+  --control-sm: 32px;
+  --control-md: 40px;
+  --accent-bar: 3px;
+  --sidebar: 240px;
+  --content-max: 1280px;
+  --font-sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}

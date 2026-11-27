@@ -1,0 +1,110 @@
+name: Incoming
+
+# Lint and test services/incoming, nothing else. Its end-to-end path runs in
+# the data service's e2e, which ingests through it.
+# Runs on every push/PR but skips its jobs unless the folder changed: a
+# skipped job still reports, so a required check never sits pending. If
+# change detection itself fails, the jobs run rather than skip, so a broken
+# filter can't pass as green. Job names are unique across workflows because
+# required checks match on the job name alone.
+on:
+  pull_request:
+    branches:
+      - master
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# paths-filter lists a PR's files through the API on pull_request events.
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      incoming: ${{ steps.filter.outputs.incoming }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Filter paths
+        id: filter
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            incoming:
+              - .github/workflows/incoming.yml
+              - pyproject.toml
+              - services/incoming/**
+
+  lint:
+    name: Incoming lint
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.incoming != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Run ruff (lint)
+        run: ruff check services/incoming
+
+      - name: Run ruff (format check)
+        run: ruff format --check services/incoming
+
+  test:
+    name: Incoming test
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.incoming != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install pytest pytest-cov -r services/incoming/requirements.txt
+
+      - name: Run tests
+        run: pytest --maxfail=1 --disable-warnings -q --cov=services/incoming --cov-report=term --cov-report=markdown-append:"$GITHUB_STEP_SUMMARY" services/incoming
+
+  # Insecure patterns in the code (bandit, medium severity and up) and known
+  # CVEs in the versions it pins (pip-audit). Nothing is built or run.
+  security:
+    name: Incoming security
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.incoming != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install scanners
+        run: pip install bandit pip-audit
+
+      - name: Scan code (bandit)
+        run: bandit -r services/incoming -ll
+
+      - name: Audit dependencies (pip-audit)
+        run: pip-audit -r services/incoming/requirements.txt

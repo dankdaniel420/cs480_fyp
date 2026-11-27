@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+tests/
+data/*.csv
+# keep the rules file, it is needed at runtime
+!data/peer_rules.json

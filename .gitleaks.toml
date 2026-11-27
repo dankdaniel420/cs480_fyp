@@ -1,0 +1,24 @@
+# gitleaks' default rules, minus Azurite's well-known development key: Microsoft
+# publishes it, the local stack uses it on purpose, and it opens nothing real.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Azurite's published development account key"
+regexTarget = "line"
+regexes = ['''Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==''']
+
+[[allowlists]]
+description = "The dev-only ES256 access-token signing key in local compose and .env.example; Azure uses its own from Key Vault"
+regexTarget = "line"
+regexes = ['''MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgYhDw6vKHgnU2L/J7''']
+
+[[allowlists]]
+description = "Clearly dummy credentials used only by local compose and automated tests"
+regexTarget = "line"
+regexes = [
+    '''(?:password|current_password|new_password)\s*[:=]\s*(?:hunter2|password|correct-horse-[0-9]+|not-the-password)''',
+    '''(?:MSSQL_SA_PASSWORD|BOOTSTRAP_ADMIN_PASSWORD|POSTGRES_PASSWORD)\s*:\s*[\"']?(?:LocalDev_Only_1!|password|postgres)[\"']?''',
+    '''jwt-private-key\s*=\s*tls_private_key\.jwt\.private_key_pem_pkcs8''',
+    '''password_secret_name\s*=\s*[\"']ghcr-token[\"']''',
+]

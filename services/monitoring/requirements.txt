@@ -1,0 +1,19 @@
+fastapi[standard]==0.141.1
+uvicorn[standard]==0.52.4
+sqlalchemy==2.0.54
+alembic==1.20.0
+psycopg[binary]==3.3.6
+pyjwt[crypto]==2.15.0
+azure-storage-blob==12.23.1
+azure-servicebus==7.14.3
+# The versions the MoE bundles are pickled and loaded with: the same pins as
+# services/prediction, which loads what this service trains.
+pandas==3.0.0
+numpy==2.4.2
+scikit-learn==1.8.0
+joblib==1.5.3
+pyod==3.6.7
+
+# tests
+pytest==9.1.1
+httpx==0.28.1

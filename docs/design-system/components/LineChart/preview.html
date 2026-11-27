@@ -1,0 +1,22 @@
+<!-- @dsCard group="Data" height=360 subtitle="Static rendition — metrics with forecast and anomaly" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>LineChart — preview</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet"></head>
+<body>
+<div class="sn-pad">
+<div class="sn-chart-head"><p class="sn-chart-title">CPU utilisation · srv-ldn-0412</p><div class="sn-legend"><span><i></i>Observed</span><span><i class="f"></i>Forecast</span><span><i class="b"></i>80 % interval</span><span><i class="a"></i>Anomaly</span></div></div>
+<svg class="sn-chart" viewBox="0 0 640 224" role="img" aria-label="CPU on srv-ldn-0412: observed to 15:30, forecast to 18:00, one anomaly at 12:50 above the 90 % threshold">
+<line class="grid" x1="48" y1="151.0" x2="628" y2="151.0"/><text class="axis" x="40" y="155.0" text-anchor="end">25</text><line class="grid" x1="48" y1="106.0" x2="628" y2="106.0"/><text class="axis" x="40" y="110.0" text-anchor="end">50</text><line class="grid" x1="48" y1="61.0" x2="628" y2="61.0"/><text class="axis" x="40" y="65.0" text-anchor="end">75</text><line class="grid" x1="48" y1="16.0" x2="628" y2="16.0"/><text class="axis" x="40" y="20.0" text-anchor="end">100</text>
+<rect class="anomaly-region" x="281.6" y="16" width="28" height="180"/>
+<path class="band" d="M440.0 61.0 L466.9 56.3 L493.7 49.8 L520.6 45.2 L547.4 38.7 L574.3 34.0 L601.1 27.5 L628.0 22.8 L628.0 70.4 L601.1 69.3 L574.3 70.0 L547.4 68.9 L520.6 69.6 L493.7 68.6 L466.9 69.3 L440.0 68.2 Z"/>
+<line class="threshold" x1="48" y1="34.0" x2="628" y2="34.0"/><text class="threshold-label" x="628" y="28.0" text-anchor="end">Threshold 90 %</text>
+<line class="grid" x1="440" y1="16" x2="440" y2="196"/><text class="axis" x="444" y="26">Now</text>
+<path class="series" d="M48.0 102.4 L68.6 97.0 L89.3 100.6 L109.9 91.6 L130.5 86.2 L151.2 93.4 L171.8 88.0 L192.4 82.6 L213.1 77.2 L233.7 80.8 L254.3 73.6 L274.9 66.4 L295.6 25.0 L316.2 37.6 L336.8 70.0 L357.5 75.4 L378.1 71.8 L398.7 68.2 L419.4 70.0 L440.0 64.6"/>
+<path class="forecast" d="M440.0 64.6 L466.9 62.8 L493.7 59.2 L520.6 57.4 L547.4 53.8 L574.3 52.0 L601.1 48.4 L628.0 46.6"/>
+<circle class="anomaly" cx="295.6" cy="25.0" r="4"/><text class="anomaly-label" x="303.6" y="21.0">Anomaly 12:50</text>
+<line class="base" x1="48" y1="196.5" x2="628" y2="196.5"/>
+<text class="axis" x="48.0" y="216" text-anchor="middle">08:00</text><text class="axis" x="164.0" y="216" text-anchor="middle">10:00</text><text class="axis" x="280.0" y="216" text-anchor="middle">12:00</text><text class="axis" x="396.0" y="216" text-anchor="middle">14:00</text><text class="axis" x="512.0" y="216" text-anchor="middle">16:00</text><text class="axis" x="628.0" y="216" text-anchor="middle">18:00</text>
+</svg>
+<p class="sn-footnote">Source: Prometheus, 5-min mean. Forecast: Chronos-2. Detection: TranAD.</p></div>
+</body>
+</html>

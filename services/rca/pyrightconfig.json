@@ -1,0 +1,7 @@
+{
+  "//": "Tells VS Code / Pylance that `app` means rca/app, not the judge's or the data service's. Without this the editor underlines every `from app...` import in this folder.",
+  "include": ["app", "tests"],
+  "extraPaths": ["."],
+  "exclude": ["**/__pycache__", ".venv"],
+  "reportMissingImports": "warning"
+}

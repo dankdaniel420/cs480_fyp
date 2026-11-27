@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "react",
+    "typescript",
+    "oxc"
+  ],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "no-restricted-properties": [
+      "error",
+      {
+        "property": "toLocaleString",
+        "message": "Format timestamps with useFormatTime / formatTime (shared/lib), which applies the user's timezone and shows it; numbers with formatNumber."
+      },
+      {
+        "property": "toLocaleDateString",
+        "message": "Format timestamps with useFormatTime / formatTime (shared/lib), which applies the user's timezone and shows it; numbers with formatNumber."
+      },
+      {
+        "property": "toLocaleTimeString",
+        "message": "Format timestamps with useFormatTime / formatTime (shared/lib), which applies the user's timezone and shows it; numbers with formatNumber."
+      }
+    ]
+  }
+}

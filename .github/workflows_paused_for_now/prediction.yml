@@ -1,0 +1,175 @@
+name: Prediction
+
+# Lint, test and e2e services/prediction and the shared/forecaster package it
+# scores with, nothing else.
+# Runs on every push/PR but skips its jobs unless the folder changed: a
+# skipped job still reports, so a required check never sits pending. If
+# change detection itself fails, the jobs run rather than skip, so a broken
+# filter can't pass as green. Job names are unique across workflows because
+# required checks match on the job name alone.
+on:
+  pull_request:
+    branches:
+      - master
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# paths-filter lists a PR's files through the API on pull_request events.
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      prediction: ${{ steps.filter.outputs.prediction }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # The service imports the MoE pipeline (ml/pyod/moe.py) directly, and the
+      # unit and e2e tests score with the committed bundle. shared/forecaster
+      # (the HGB streaming package) is still linted and tested here.
+      # The e2e suite also covers the compose file, the image, the
+      # incoming/ingestion services it drives data through, and the judge
+      # that takes its flags.
+      - name: Filter paths
+        id: filter
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            prediction:
+              - .github/workflows/prediction.yml
+              - pyproject.toml
+              - docker-compose.yml
+              - services/prediction/**
+              - infra/local/prediction/**
+              - shared/forecaster/**
+              - ml/hist-grad-classifier/forecasting.py
+              - ml/hist/critical_state_forecaster.joblib
+              - ml/pyod/moe.py
+              - models/pyod/moe_w1_005_Standard_prc_p99_min1_v2_joint.joblib
+              - services/monitoring/**
+              - infra/local/monitoring/**
+              - tests/e2e/conftest.py
+              - tests/e2e/test_prediction_e2e.py
+              - services/incoming/**
+              - services/ingestion_cleaning/**
+              - infra/local/incoming/**
+              - infra/local/ingestion_cleaning/**
+              - infra/local/messaging/**
+              - infra/local/servicebus-emulator/**
+              - services/judge/**
+
+  lint:
+    name: Prediction lint
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.prediction != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Run ruff (lint)
+        run: ruff check services/prediction shared/forecaster
+
+      - name: Run ruff (format check)
+        run: ruff format --check services/prediction shared/forecaster
+
+  test:
+    name: Prediction test
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.prediction != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install -r services/prediction/requirements.txt pytest pytest-cov
+
+      - name: Run tests
+        run: pytest --maxfail=1 --disable-warnings -q --cov=services/prediction --cov=shared/forecaster --cov-report=term --cov-report=markdown-append:"$GITHUB_STEP_SUMMARY" shared/forecaster/tests services/prediction
+
+  # Insecure patterns in the code (bandit, medium severity and up) and known
+  # CVEs in the versions it pins (pip-audit). Nothing is built or run.
+  security:
+    name: Prediction security
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.prediction != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install scanners
+        run: pip install bandit pip-audit
+
+      - name: Scan code (bandit)
+        run: bandit -r services/prediction shared/forecaster -ll
+
+      - name: Audit dependencies (pip-audit)
+        run: pip-audit -r services/prediction/requirements.txt
+
+  # The real containers over HTTP, on the ports docker-compose publishes.
+  e2e:
+    name: Prediction E2E
+    needs: [changes, lint, test]
+    if: ${{ !cancelled() && needs.lint.result == 'success' && needs.test.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install test client
+        run: pip install pytest httpx
+
+      # Git doesn't carry empty directories, and the suite writes its input
+      # file here. Create it as the runner before compose mounts it, or docker
+      # creates it root-owned and the write fails.
+      - name: Prepare the incoming mount
+        run: mkdir -p services/test_data
+
+      # cron is left out on purpose: the suite drives POST /ingest itself, and
+      # a background tick would race it for the input files. the Service Bus emulator and the
+      # judge's databases come up as dependencies.
+      - name: Start the stack
+        run: docker compose up -d --build azurite incoming ingestion_cleaning judge prediction monitoring
+
+      - name: Run end-to-end tests
+        run: pytest --disable-warnings -q tests/e2e/test_prediction_e2e.py
+
+      - name: Container logs
+        if: failure()
+        run: docker compose logs --no-color --tail 200
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

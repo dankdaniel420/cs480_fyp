@@ -1,0 +1,71 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+*.egg-info/
+venv/
+.venv
+env/
+.env
+.env.local
+.vscode/
+.idea/
+*.swp
+*.swo
+*.csv
+*.exe
+# Size only - the repo is private, so nothing here is about secrecy.
+#
+# The UBS CSVs ARE committed (~8 MB) so the team can actually run the pipeline
+# rather than just read the numbers. SMD is not: it is ~200 MB and a public
+# download, so the one-line git clone in sentinel/data/smd.py is better than
+# putting it in history.
+data/raw/ServerMachineDataset/
+data/processed/smd_cache/
+*.csv
+*.parquet
+*.pkl
+*.npz
+
+# Local-only study scripts and artifacts for the forecasting model
+ml/hist-grad-classifier/run_cpu_walkforward.py
+ml/hist-grad-classifier/run_experiments.py
+ml/hist-grad-classifier/run_learning_curve.py
+ml/hist-grad-classifier/plot_learning_curve.py
+ml/hist-grad-classifier/tests/
+ml/hist-grad-classifier/experiments/
+!data/.gitkeep
+!models/.gitkeep
+.ipynb_checkpoints/
+runs/
+wandb/
+mlruns/
+.DS_Store
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+.cache/
+poetry.lock
+# build / test artefacts
+*.egg-info/
+.pytest_cache/
+
+# local tooling
+.claude/
+.serena/
+
+frontend/node_modules/
+
+# terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# Promo trailer: rendered video and reference screenshots stay local (screenshots show real host names)
+docs/promo/*.mp4
+docs/promo/reference/

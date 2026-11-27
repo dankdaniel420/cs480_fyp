@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sentinel trailer</title>
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script>
+<!--INLINE:pages.js--><script src="pages.js"></script><!--/INLINE-->
+<script>if (window.SP && SP.css) { const s = document.createElement('style'); s.type = 'text/tailwindcss'; s.textContent = SP.css; document.head.appendChild(s) }</script>
+<style>
+  /* Trailer-layer tokens: the app's Index.css values, light and dark. */
+  :root { --canvas:#ffffff; --surface:#ffffff; --panel:#e9eae3; --rule:#bfbfbf; --line:#8c8c8c; --ink:#1a1a1a; --ink-muted:#5c5c5a; --ink-subtle:#767676;
+    --red:#e60000; --red-ink:#bd0013; --critical:#a3000f; --warning:#8a4b00; --positive:#3f6b1f; --info:#2f5596;
+    --chart-line:#e60000; --highlight:#bd0013; --band:#e9eae3; --anomaly:rgba(189,0,19,0.08); }
+  .dark { --canvas:#141414; --surface:#1c1c1b; --panel:#2a2a26; --rule:#3d3d39; --line:#7a7a74; --ink:#f2f2ef; --ink-muted:#b4b4ad; --ink-subtle:#8f8f88;
+    --red-ink:#ff7a70; --critical:#ff8f85; --warning:#f2b766; --positive:#9cc77a; --info:#9dbdf0; --band:#2a2a26; --anomaly:rgba(255,122,112,0.16); }
+  html, body { margin:0; height:100%; background:#000; overflow:hidden; }
+  #stage { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; overflow:hidden;
+    font-family:'Source Sans 3', 'Segoe UI', Arial, sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  #world-light { position:absolute; inset:0; background:#ffffff; }
+  #world-dark { position:absolute; inset:0; background-color:#141414; opacity:0;
+    background-image: linear-gradient(rgba(61,61,57,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(61,61,57,0.35) 1px, transparent 1px);
+    background-size: 64px 64px; background-position: -1px -1px; }
+  #grain { position:absolute; inset:0; pointer-events:none; mix-blend-mode:overlay; background-size:256px 256px; z-index:50; }
+  .scene { position:absolute; inset:0; overflow:hidden; color:var(--ink); will-change:opacity, filter; }
+  .abs { position:absolute; }
+  /* Rows sliding in must not summon a table scrollbar: clip instead of scroll inside the recreated app. */
+  #stage .overflow-x-auto { overflow: hidden !important; }
+  #stage * { scrollbar-width: none; }
+  [data-scene="carousel"] .cd, [data-scene="hook"] .card { will-change: transform, opacity, filter; }
+  .mw { display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:0.08em; margin-bottom:-0.08em; }
+  .wi { display:inline-block; will-change:transform; }
+  .tab { font-variant-numeric: tabular-nums; }
+  .eyebrowT { font-size:24px; font-weight:600; color:var(--ink-muted); }
+  .sb { display:inline-flex; align-items:center; gap:0.5em; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .sb i { display:inline-block; width:0.62em; height:0.62em; }
+  .redbar { background:var(--red); }
+  .cursor { position:absolute; width:44px; height:44px; z-index:40; pointer-events:none; }
+  .ring { position:absolute; border:2px solid var(--ink); border-radius:50%; pointer-events:none; z-index:39; }
+  .plabel { position:absolute; right:56px; top:84px; font-size:48px; line-height:56px; font-weight:700; color:var(--ink); z-index:30;
+    background:var(--canvas); padding:4px 18px 8px 22px; }
+  .plabel::before { content:''; position:absolute; left:0; top:12px; bottom:12px; width:4px; background:var(--red); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world-light"></div>
+  <div id="world-dark"></div>
+  <div id="grain"></div>
+</div>
+<!--INLINE:engine.js--><script src="engine.js"></script><!--/INLINE-->
+<!--INLINE:scenes-a.js--><script src="scenes-a.js"></script><!--/INLINE-->
+<!--INLINE:scenes-b.js--><script src="scenes-b.js"></script><!--/INLINE-->
+<script>
+  // Fonts and Tailwind's generated CSS must be ready before the first measured frame.
+  Promise.all([document.fonts.ready, new Promise((r) => setTimeout(r, 300))]).then(() => T.start())
+</script>
+</body>
+</html>

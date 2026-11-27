@@ -1,0 +1,58 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sentinel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--canvas); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; }
+  .art svg { display:block; }
+  .panel { fill:var(--panel); }
+  .bar { fill:var(--chart-bar); }
+  .hi { fill:var(--chart-highlight); }
+  .red { fill:var(--red); }
+  .deep { fill:var(--ink); }
+  .hair { stroke:var(--rule); stroke-width:1; }
+  .base { stroke:var(--ink); stroke-width:1; }
+  .words { position:absolute; left:var(--space-8); bottom:var(--space-8); max-width:440px; }
+  .name { margin:0; font-size:88px; line-height:.95; font-weight:300; letter-spacing:-.01em; color:var(--ink); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      panel 288×256 slab bleeding off the bottom (the pebble ground) · chart-bar beige bars 32 wide · chart-highlight one bar 32×176 · ink 160×160 off the top-right · red 64×112 off the bottom-right — ≈40% of 960×288
+  arrangement one pebble slab holding a UBS-style bar chart, with an ink block and a red block stacked flush at the right edge, space-4 gutters
+  pattern     "a thin rule under the header, thin rules between rows" (DataTable / UBS data table): four rule hairlines across the slab plus an ink baseline — the chart and the table are this brand's shapes
+  scales      bar width space-8, gaps space-4, slab inset space-8, corners radius-0 everywhere (square system), rules at a space-12 pitch
+-->
+<rect class="panel" x="0" y="32" width="288" height="256"/>
+<line class="hair" x1="32" y1="96" x2="256" y2="96"/>
+<line class="hair" x1="32" y1="144" x2="256" y2="144"/>
+<line class="hair" x1="32" y1="192" x2="256" y2="192"/>
+<line class="hair" x1="32" y1="240" x2="256" y2="240"/>
+<rect class="bar" x="32" y="192" width="32" height="64"/>
+<rect class="bar" x="80" y="160" width="32" height="96"/>
+<rect class="bar" x="128" y="176" width="32" height="80"/>
+<rect class="bar" x="176" y="128" width="32" height="128"/>
+<rect class="hi" x="224" y="80" width="32" height="176"/>
+<line class="base" x1="32" y1="256.5" x2="256" y2="256.5"/>
+<rect class="deep" x="304" y="0" width="176" height="160"/>
+<rect class="red" x="304" y="176" width="64" height="112"/>
+<rect class="bar" x="384" y="176" width="96" height="48"/>
+</svg>
+</div>
+<div class="words">
+  <h1 class="name">Sentinel</h1>
+  <p class="tag">See failures before they become outages.</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,397 @@
+version: "3.9"
+
+# Dev-only ES256 keypair for access tokens: the gateway signs with the private
+# key, the gateway and the judge verify with the public one. Never used outside
+# local compose; Azure takes its own pair from Key Vault.
+x-dev-jwt-public-keys: &dev-jwt-public-keys '{"dev": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEvH+rlQhyxGA1a8R8tefiC0wGglZ\nsOQaXYjfT9v5yuKCEuAqDMgK1WdnAysciRutlBm1U+CimxrlZzHkzi3UQg==\n-----END PUBLIC KEY-----\n"}'
+
+x-servicebus-env: &servicebus-env
+  SERVICEBUS_CONN_STR: "Endpoint=sb://servicebus-emulator;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;"
+  SERVICEBUS_TOPIC: anomaly-events
+  # Consumers download each batch the message points at.
+  AZURE_STORAGE_CONNECTION_STRING: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
+  BLOB_CONTAINER_NAME: data-archive
+services:
+  # Service Bus emulator and the SQL Server it keeps its state in. Topic and
+  # subscriptions come from config.json, mirroring infra/azure/mq.tf. Both
+  # images are amd64-only: on Apple Silicon, turn on Rosetta in Docker Desktop.
+  servicebus-sql:
+    image: mcr.microsoft.com/mssql/server:2022-CU27-ubuntu-22.04
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "LocalDev_Only_1!"
+
+  servicebus-emulator:
+    image: mcr.microsoft.com/azure-messaging/servicebus-emulator:2.0.1
+    platform: linux/amd64
+    volumes:
+      - ./infra/local/servicebus-emulator/config.json:/ServiceBus_Emulator/ConfigFiles/Config.json:ro
+    environment:
+      SQL_SERVER: servicebus-sql
+      MSSQL_SA_PASSWORD: "LocalDev_Only_1!"
+      ACCEPT_EULA: "Y"
+    depends_on:
+      - servicebus-sql
+    ports:
+      - "5672:5672"   # AMQP
+      - "5300:5300"   # health: curl localhost:5300/health
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    command: "azurite-blob --blobHost 0.0.0.0 --location /data"
+    ports:
+      - "10000:10000"
+    # tmpfs, not a volume: locally the archive only holds what incoming
+    # replayed, and incoming restarts its replay from the first row. Keeping
+    # old blobs across a restart would pin the dashboard to the previous run.
+    tmpfs:
+      - /data
+
+  redis:
+    image: redis:8.10-alpine
+    ports:
+      - "6379:6379"
+
+  # One Postgres per owning service: the gateway owns users/sessions, the judge
+  # owns verdicts, and neither can read or migrate the other's tables.
+  #
+  # Both carry a healthcheck because their dependents connect during startup -
+  # the gateway seeds the bootstrap admin, the judge migrates - and a plain
+  # depends_on only waits for the container to start, not for Postgres to
+  # accept connections. Without this the app container dies on a cold boot.
+  gateway-postgres:
+    image: postgres:18.6-alpine3.24
+    environment:
+      POSTGRES_DB: anomaly
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    ports:
+      - "5432:5432"
+    volumes:
+      # postgres:18+ images init a versioned subdirectory under this mount and
+      # refuse to start if the volume is bound directly at .../data (see
+      # https://github.com/docker-library/postgres/pull/1259).
+      - gateway_pgdata:/var/lib/postgresql
+
+  judge-postgres:
+    image: postgres:18.6-alpine3.24
+    environment:
+      POSTGRES_DB: judge
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    ports:
+      - "5433:5432"
+    volumes:
+      - judge_pgdata:/var/lib/postgresql
+
+  # RCA's own database, same pattern as the judge's: RCA owns rca_results and
+  # nothing else reads or migrates it.
+  rca-postgres:
+    image: postgres:18.6-alpine3.24
+    environment:
+      POSTGRES_DB: rca
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    ports:
+      - "5434:5432"
+    volumes:
+      - rca_pgdata:/var/lib/postgresql
+
+  # Monitoring's own database: the prediction log and the retrained versions.
+  monitoring-postgres:
+    image: postgres:18.6-alpine3.24
+    environment:
+      POSTGRES_DB: monitoring
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    ports:
+      - "5435:5432"
+    volumes:
+      - monitoring_pgdata:/var/lib/postgresql
+
+  detection:
+    build: 
+      context: .
+      dockerfile: infra/local/detection/Dockerfile
+    depends_on:
+      servicebus-emulator:
+        condition: service_started
+      azurite:
+        condition: service_started
+      judge:
+        condition: service_started
+    environment:
+      <<: *servicebus-env
+      JUDGE_URL: http://judge:8000/submit
+      SERVICEBUS_SUBSCRIPTION: detection
+    ports:
+      - "8012:8000"
+
+  prediction:
+    build: 
+      context: .
+      dockerfile: infra/local/prediction/Dockerfile
+    depends_on:
+      servicebus-emulator:
+        condition: service_started
+      azurite:
+        condition: service_started
+      judge:
+        condition: service_started
+    environment:
+      <<: *servicebus-env
+      JUDGE_URL: http://judge:8000/submit
+      SERVICEBUS_SUBSCRIPTION: prediction
+      # It also publishes every scored bucket here, for monitoring.
+      PREDICTIONS_TOPIC: predictions
+      MODEL_PATH: /app/models/moe_w1_005_Standard_prc_p99_min1_v2_joint.joblib
+      STATE_PATH: /app/state/state.json
+    volumes:
+      - ./models/pyod:/app/models:ro
+      - prediction_state:/app/state
+    ports:
+      - "8013:8000"
+
+  # Stores every prediction off the predictions topic, scores them against the
+  # clean archive (24h / 7d / 30d), and retrains and promotes the MoE model.
+  monitoring:
+    build:
+      context: .
+      dockerfile: infra/local/monitoring/Dockerfile
+    depends_on:
+      monitoring-postgres:
+        condition: service_healthy
+      servicebus-emulator:
+        condition: service_started
+      azurite:
+        condition: service_started
+    environment:
+      <<: *servicebus-env
+      SERVICEBUS_TOPIC: predictions
+      SERVICEBUS_SUBSCRIPTION: monitoring
+      DATABASE_URL: "postgresql+psycopg://postgres:postgres@monitoring-postgres:5432/monitoring"
+      # Read only: GET /labels, to check a model against what operators labelled.
+      # A retrain finishes without it, so the judge is not a dependency.
+      JUDGE_URL: http://judge:8000
+      JWT_PUBLIC_KEYS: *dev-jwt-public-keys
+    ports:
+      - "8015:8000"
+
+  # Chronos-2 on each host's CPU history, on the same fan-out as detection and
+  # prediction. The first build downloads CPU torch and ~460 MB of weights.
+  # Not a dependency of ingestion_cleaning on purpose: ingestion declares
+  # forecasting.q itself, so batches wait in the queue until this is up, and
+  # stacks that don't need a forecast don't build this image.
+  forecasting:
+    build:
+      context: .
+      dockerfile: infra/local/forecasting/Dockerfile
+    depends_on:
+      servicebus-emulator:
+        condition: service_started
+      azurite:
+        condition: service_started
+      judge:
+        condition: service_started
+    environment:
+      <<: *servicebus-env
+      JUDGE_URL: http://judge:8000/submit
+      # Every forecast goes here; the judge records it and serves it to the frontend.
+      JUDGE_FORECASTS_URL: http://judge:8000/forecasts
+      SERVICEBUS_SUBSCRIPTION: forecasting
+    ports:
+      - "8014:8000"
+
+  incoming:
+    build: 
+      context: ./services/incoming
+      dockerfile: ../../infra/local/incoming/Dockerfile
+    environment:
+      - DATA_DIR=/app/test_data
+      # A real Splunk export, replayed from its first row: 28 days (2688 rows)
+      # on the first pull, so forecasting starts with the full history it was
+      # evaluated on (the dashboard shows the last 24 h of it), then one
+      # 15-minute reading per cron pull. Copy one to data/raw/telemetry.csv;
+      # *.csv is gitignored, so it stays local.
+      - REPLAY_FILE=/app/replay/telemetry.csv
+      - REPLAY_SEED_ROWS=2688
+      - REPLAY_ROWS=1
+      # Local compose is a demo environment: the incident injector is on (SCRUM-226).
+      - DEMO_MODE=true
+    volumes:
+      - ./services/test_data:/app/test_data
+      - ./data/raw:/app/replay:ro
+    ports:
+      - "8010:8000"
+
+  ingestion_cleaning:
+    build: 
+      context: .
+      dockerfile: infra/local/ingestion_cleaning/Dockerfile
+    environment:
+      <<: *servicebus-env
+      INCOMING_SERVICE_URL: http://incoming:8000
+    depends_on:
+      incoming:
+        condition: service_started
+      detection:
+        condition: service_started
+      prediction:
+        condition: service_started
+      azurite:
+        condition: service_started
+      servicebus-emulator:
+        condition: service_started
+    ports:
+      - "8001:8000"
+
+  judge:
+    build:
+      context: ./services/judge
+      dockerfile: ../../infra/local/judge/Dockerfile
+    environment:
+      REDIS_HOST: redis
+      DATABASE_URL: "postgresql+psycopg://postgres:postgres@judge-postgres:5432/judge"
+      JUDGE_CONFIRM_THRESHOLD: "0.8"
+      JWT_PUBLIC_KEYS: *dev-jwt-public-keys
+    depends_on:
+      redis:
+        condition: service_started
+      judge-postgres:
+        condition: service_healthy
+    ports:
+      - "8002:8000"
+
+  # Sibling of the judge: the judge decides whether a flag is real, RCA
+  # explains why. RCA only reads the judge (GET /verdicts, confirmed ones) and
+  # the data service (host metrics); nothing calls into RCA.
+  rca:
+    build:
+      context: ./services/rca
+      dockerfile: ../../infra/local/rca/Dockerfile
+    environment:
+      DATABASE_URL: "postgresql+psycopg://postgres:postgres@rca-postgres:5432/rca"
+      JUDGE_URL: http://judge:8000
+      DATA_URL: http://data:8000
+      RCA_POLL_SECONDS: "60"
+      # Qwen through Ollama running on your machine, not in compose. If Ollama
+      # is not running, every RCA falls back to the template - still valid.
+      LLM_BASE_URL: ${RCA_LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_MODEL: ${RCA_LLM_MODEL:-qwen2.5:3b-instruct}
+      # Verifies the user on rating writes (PUT /rca/{id}/rating), as the judge does.
+      JWT_PUBLIC_KEYS: *dev-jwt-public-keys
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      rca-postgres:
+        condition: service_healthy
+      judge:
+        condition: service_started
+      data:
+        condition: service_started
+    ports:
+      - "8004:8000"
+
+  data:
+    build:
+      context: ./services/data
+      dockerfile: ../../infra/data/Dockerfile
+    environment:
+      # Reads what ingestion_cleaning archives to data-archive; no other source.
+      AZURE_STORAGE_CONNECTION_STRING: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
+      BLOB_CONTAINER_NAME: data-archive
+      # Cron ingests every minute, so re-list often enough that a new batch
+      # shows up while someone is still looking at the dashboard.
+      DATA_BLOB_REFRESH_SECONDS: "5"
+    depends_on:
+      - azurite
+    ports:
+      - "8003:8000"
+
+  gateway:
+    build:
+      context: .
+      dockerfile: infra/local/gateway/Dockerfile
+    environment: &gateway-env
+      POSTGRES_DSN: "postgresql+psycopg://postgres:postgres@gateway-postgres:5432/anomaly"
+      JWT_PRIVATE_KEY: "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgYhDw6vKHgnU2L/J7\nyQMoAjNdoXoX4EFewaUgsHtZYQ+hRANCAAQS8f6uVCHLEYDVrxHy15+ILTAaCVmw\n5BpdiN9P2/nK4oIS4CoMyArVZ2cDKxyJG62UGbVT4KKbGuVnMeTOLdRC\n-----END PRIVATE KEY-----\n"
+      JWT_KEY_ID: dev
+      JWT_PUBLIC_KEYS: *dev-jwt-public-keys
+      JUDGE_URL: "http://judge:8000"
+      DATA_URL: "http://data:8000"
+      RCA_URL: "http://rca:8000"
+      MONITORING_URL: "http://monitoring:8000"
+      INCOMING_URL: "http://incoming:8000"
+      INGESTION_URL: "http://ingestion_cleaning:8000"
+      DETECTION_URL: "http://detection:8000"
+      FORECASTING_URL: "http://forecasting:8000"
+      DEMO_MODE: "true"
+      ENV: local
+      BOOTSTRAP_ADMIN_USER: admin
+      BOOTSTRAP_ADMIN_PASSWORD: password
+    depends_on:
+      judge:
+        condition: service_started
+      data:
+        condition: service_started
+      rca:
+        condition: service_started
+      gateway-postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  # The gateway's notifier worker: same image, own process, so fanning out
+  # notifications never slows the API. It reads new verdicts and policy
+  # changes from the judge and writes users' in-app inboxes in the gateway's
+  # database; the gateway container runs the migrations it relies on.
+  notifier:
+    build:
+      context: .
+      dockerfile: infra/local/gateway/Dockerfile
+    entrypoint: ["python", "-m", "app.notifier"]
+    environment:
+      <<: *gateway-env
+      NOTIFIER_POLL_S: "10"
+    restart: unless-stopped
+    depends_on:
+      gateway:
+        condition: service_started
+      judge:
+        condition: service_started
+
+  cron:
+    build: 
+      context: ./services/cron
+      dockerfile: ../../infra/local/cron/Dockerfile
+    depends_on:
+      - ingestion_cleaning
+
+volumes:
+  gateway_pgdata:
+  judge_pgdata:
+  rca_pgdata:
+  monitoring_pgdata:
+  rabbitmq_data:
+  prediction_state:

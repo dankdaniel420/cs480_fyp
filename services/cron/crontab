@@ -1,0 +1,1 @@
+* * * * * curl -s -X POST http://ingestion_cleaning:8000/ingest >> /var/log/cron.log 2>&1

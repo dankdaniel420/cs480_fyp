@@ -1,0 +1,176 @@
+name: Forecasting
+
+# Lint, test and e2e services/forecasting, nothing else.
+# Runs on every push/PR but skips its jobs unless the folder changed: a
+# skipped job still reports, so a required check never sits pending. If
+# change detection itself fails, the jobs run rather than skip, so a broken
+# filter can't pass as green. Job names are unique across workflows because
+# required checks match on the job name alone.
+on:
+  pull_request:
+    branches:
+      - master
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# paths-filter lists a PR's files through the API on pull_request events.
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      forecasting: ${{ steps.filter.outputs.forecasting }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # The e2e suite also covers the compose file, the image, the
+      # incoming/ingestion services it drives data through, and the judge
+      # that records its forecasts and takes its alerts.
+      - name: Filter paths
+        id: filter
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            forecasting:
+              - .github/workflows/forecasting.yml
+              - pyproject.toml
+              - docker-compose.yml
+              - services/forecasting/**
+              - infra/local/forecasting/**
+              - tests/e2e/conftest.py
+              - tests/e2e/test_forecasting_e2e.py
+              - services/incoming/**
+              - services/ingestion_cleaning/**
+              - infra/local/incoming/**
+              - infra/local/ingestion_cleaning/**
+              - infra/local/messaging/**
+              - infra/local/servicebus-emulator/**
+              - services/judge/**
+
+  lint:
+    name: Forecasting lint
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.forecasting != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Run ruff (lint)
+        run: ruff check services/forecasting
+
+      - name: Run ruff (format check)
+        run: ruff format --check services/forecasting
+
+  # The tests use a stand-in for Chronos-2, so they install the service's pins
+  # minus chronos-forecasting, and with it torch; the e2e job below runs the
+  # real model.
+  test:
+    name: Forecasting test
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.forecasting != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: grep -v '^chronos' services/forecasting/requirements.txt | pip install pytest pytest-cov -r /dev/stdin
+
+      - name: Run tests
+        run: pytest --maxfail=1 --disable-warnings -q --cov=services/forecasting --cov-report=term --cov-report=markdown-append:"$GITHUB_STEP_SUMMARY" services/forecasting
+
+  # Insecure patterns in the code (bandit, medium severity and up) and known
+  # CVEs in the versions it pins (pip-audit). Nothing is built or run.
+  security:
+    name: Forecasting security
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.forecasting != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install scanners
+        run: pip install bandit pip-audit
+
+      - name: Scan code (bandit)
+        run: bandit -r services/forecasting -ll
+
+      # The CPU index, as the image uses: PyPI's torch drags in GBs of CUDA.
+      - name: Audit dependencies (pip-audit)
+        run: pip-audit -r services/forecasting/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+      # That resolves torch as 2.14.0+cpu, which no advisory matches, so the
+      # step above skips it. Audit the Dockerfile's pin under its PyPI name.
+      - name: Audit torch (pip-audit)
+        run: |
+          grep -o 'torch==[^ ]*' infra/local/forecasting/Dockerfile > torch.txt
+          pip-audit -r torch.txt --no-deps
+
+  # The real containers over HTTP, on the ports docker-compose publishes.
+  # Only after lint and test pass: the image pulls CPU torch and the weights.
+  e2e:
+    name: Forecasting E2E
+    needs: [changes, lint, test]
+    if: ${{ !cancelled() && needs.lint.result == 'success' && needs.test.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install test client
+        run: pip install pytest httpx
+
+      # Git doesn't carry empty directories, and the suite writes its input
+      # file here. Create it as the runner before compose mounts it, or docker
+      # creates it root-owned and the write fails.
+      - name: Prepare the incoming mount
+        run: mkdir -p services/test_data
+
+      # cron is left out on purpose: the suite drives POST /ingest itself, and
+      # a background tick would race it for the input files. the Service Bus emulator, the
+      # judge's databases, detection and prediction come up as dependencies.
+      - name: Start the stack
+        run: docker compose up -d --build azurite incoming ingestion_cleaning judge forecasting
+
+      - name: Run end-to-end tests
+        run: pytest --disable-warnings -q tests/e2e/test_forecasting_e2e.py
+
+      - name: Container logs
+        if: failure()
+        run: docker compose logs --no-color --tail 200
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

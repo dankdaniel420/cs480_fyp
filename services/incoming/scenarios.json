@@ -1,0 +1,1503 @@
+{
+ "generated_by": "ml/forecasting/backtest_breaches.py",
+ "horizon_h": 4,
+ "flag_score": 0.5,
+ "scenarios": [
+  {
+   "id": "3837-avgcpu-20260530T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-05-30T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8924-loadavg-20260530T1645",
+   "host": "8924.zur.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-05-30T16:45:00+00:00",
+   "threshold": 10.1526,
+   "lead_h": 4.0
+  },
+  {
+   "id": "2138-loadavg-20260530T2100",
+   "host": "2138.stm.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-05-30T21:00:00+00:00",
+   "threshold": 6.7124,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260531T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-05-31T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260531T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-05-31T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8924-loadavg-20260531T1630",
+   "host": "8924.zur.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-05-31T16:30:00+00:00",
+   "threshold": 10.4672,
+   "lead_h": 4.0
+  },
+  {
+   "id": "2138-loadavg-20260531T2100",
+   "host": "2138.stm.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-05-31T21:00:00+00:00",
+   "threshold": 7.7509,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260601T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-01T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260601T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-01T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8924-loadavg-20260601T1600",
+   "host": "8924.zur.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-01T16:00:00+00:00",
+   "threshold": 10.748,
+   "lead_h": 3.25
+  },
+  {
+   "id": "4595-avgcpu-20260602T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-02T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260602T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-02T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "2138-loadavg-20260602T2115",
+   "host": "2138.stm.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-02T21:15:00+00:00",
+   "threshold": 8.4865,
+   "lead_h": 3.75
+  },
+  {
+   "id": "3837-avgcpu-20260603T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-03T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260603T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-03T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "2138-loadavg-20260603T2100",
+   "host": "2138.stm.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-03T21:00:00+00:00",
+   "threshold": 8.6139,
+   "lead_h": 3.25
+  },
+  {
+   "id": "4595-avgcpu-20260604T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-04T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260604T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-04T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260604T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-04T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "2138-loadavg-20260604T2100",
+   "host": "2138.stm.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-04T21:00:00+00:00",
+   "threshold": 8.7,
+   "lead_h": 3.25
+  },
+  {
+   "id": "4595-avgcpu-20260605T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-05T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260605T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-05T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260605T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-05T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260606T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-06T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8649-loadavg-20260606T0715",
+   "host": "8649.stm.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-06T07:15:00+00:00",
+   "threshold": 8.0156,
+   "lead_h": 3.0
+  },
+  {
+   "id": "3837-avgcpu-20260606T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-06T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260606T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-06T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260607T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-07T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8924-loadavg-20260607T0215",
+   "host": "8924.zur.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-07T02:15:00+00:00",
+   "threshold": 11.3339,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260607T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-07T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260607T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-07T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260608T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-08T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8924-loadavg-20260608T0215",
+   "host": "8924.zur.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-08T02:15:00+00:00",
+   "threshold": 11.3652,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260608T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-08T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260608T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-08T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260609T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-09T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8924-loadavg-20260609T0215",
+   "host": "8924.zur.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-09T02:15:00+00:00",
+   "threshold": 11.4839,
+   "lead_h": 3.75
+  },
+  {
+   "id": "3837-avgcpu-20260609T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-09T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260609T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-09T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "2138-loadavg-20260609T2130",
+   "host": "2138.stm.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-09T21:30:00+00:00",
+   "threshold": 9.0726,
+   "lead_h": 3.25
+  },
+  {
+   "id": "4595-avgcpu-20260610T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-10T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260610T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-10T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260610T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-10T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260611T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-11T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260611T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-11T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260611T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-11T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260612T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-12T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8924-loadavg-20260612T0200",
+   "host": "8924.zur.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-12T02:00:00+00:00",
+   "threshold": 12.6713,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4097-loadavg-20260612T1000",
+   "host": "4097.syd.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-12T10:00:00+00:00",
+   "threshold": 3.1839,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8151-loadavg-20260612T1000",
+   "host": "8151.hkg.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-12T10:00:00+00:00",
+   "threshold": 6.6925,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260612T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-12T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260613T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-13T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8924-loadavg-20260613T0200",
+   "host": "8924.zur.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-13T02:00:00+00:00",
+   "threshold": 12.8339,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4826-loadavg-20260613T0930",
+   "host": "4826.syd.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-13T09:30:00+00:00",
+   "threshold": 5.8059,
+   "lead_h": 3.5
+  },
+  {
+   "id": "1853-loadavg-20260613T1000",
+   "host": "1853.tky.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-13T10:00:00+00:00",
+   "threshold": 7.2891,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260613T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-13T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4097-loadavg-20260613T1900",
+   "host": "4097.syd.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-13T19:00:00+00:00",
+   "threshold": 7.8491,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8151-loadavg-20260613T1900",
+   "host": "8151.hkg.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-13T19:00:00+00:00",
+   "threshold": 8.3265,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260614T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-14T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260614T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-14T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "1853-loadavg-20260614T1900",
+   "host": "1853.tky.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-14T19:00:00+00:00",
+   "threshold": 9.1452,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8151-loadavg-20260614T1900",
+   "host": "8151.hkg.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-14T19:00:00+00:00",
+   "threshold": 8.6669,
+   "lead_h": 3.5
+  },
+  {
+   "id": "9217-loadavg-20260614T1900",
+   "host": "9217.sng.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-14T19:00:00+00:00",
+   "threshold": 6.8785,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4097-loadavg-20260614T1915",
+   "host": "4097.syd.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-14T19:15:00+00:00",
+   "threshold": 8.3795,
+   "lead_h": 3.75
+  },
+  {
+   "id": "0669-loadavg-20260614T2315",
+   "host": "0669.ash.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-14T23:15:00+00:00",
+   "threshold": 2.0652,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4595-avgcpu-20260615T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-15T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260615T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-15T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260615T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-15T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "9484-loadavg-20260615T1600",
+   "host": "9484.ldn.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-15T16:00:00+00:00",
+   "threshold": 5.4726,
+   "lead_h": 3.25
+  },
+  {
+   "id": "1853-loadavg-20260615T1900",
+   "host": "1853.tky.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-15T19:00:00+00:00",
+   "threshold": 9.8952,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4826-loadavg-20260615T1900",
+   "host": "4826.syd.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-15T19:00:00+00:00",
+   "threshold": 7.6778,
+   "lead_h": 3.5
+  },
+  {
+   "id": "9217-loadavg-20260615T1900",
+   "host": "9217.sng.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-15T19:00:00+00:00",
+   "threshold": 8.08,
+   "lead_h": 3.5
+  },
+  {
+   "id": "8151-loadavg-20260615T1915",
+   "host": "8151.hkg.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-15T19:15:00+00:00",
+   "threshold": 9.2408,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4595-avgcpu-20260616T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-16T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260616T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-16T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260616T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-16T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260617T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-17T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260618T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-18T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260618T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-18T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260619T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-19T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260619T1615",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-19T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4595-avgcpu-20260620T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-20T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260620T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-20T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260620T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-20T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260621T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-21T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "0669-loadavg-20260621T2300",
+   "host": "0669.ash.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-06-21T23:00:00+00:00",
+   "threshold": 2.5652,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260622T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-22T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260622T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-22T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260622T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-22T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260623T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-23T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260623T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-23T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260623T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-23T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260624T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-24T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260624T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-24T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260625T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-25T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260625T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-25T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260626T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-26T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260626T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-26T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260627T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-27T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260627T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-27T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260627T1615",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-27T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "3837-avgcpu-20260628T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-28T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260629T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-29T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260629T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-29T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260630T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-30T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260630T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-30T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260630T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-06-30T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260701T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-01T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260701T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-01T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260702T1615",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-02T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4232-avgcpu-20260702T1615",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-02T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "3837-avgcpu-20260703T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-03T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260704T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-04T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260704T1615",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-04T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "9106-loadavg-20260704T1900",
+   "host": "9106.she.domain.net",
+   "metric": "LoadAvg",
+   "onset": "2026-07-04T19:00:00+00:00",
+   "threshold": 1.8113,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260705T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-05T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260706T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-06T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260707T0215",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-07T02:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4232-avgcpu-20260707T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-07T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260707T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-07T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260708T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-08T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260709T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-09T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260710T0215",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-10T02:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4232-avgcpu-20260710T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-10T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260710T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-10T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260711T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-11T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260711T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-11T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260712T1615",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-12T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4595-avgcpu-20260713T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-13T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260713T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-13T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260713T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-13T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260714T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-14T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260714T1615",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-14T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4595-avgcpu-20260715T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-15T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260715T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-15T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260715T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-15T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260716T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-16T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260716T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-16T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260716T1615",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-16T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "3837-avgcpu-20260717T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-17T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260717T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-17T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260718T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-18T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260718T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-18T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260719T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-19T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260720T0200",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-20T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260720T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-20T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260721T1615",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-21T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "3837-avgcpu-20260722T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-22T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260723T0215",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-23T02:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260723T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-23T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260723T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-23T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260724T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-24T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260724T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-24T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260725T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-25T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260725T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-25T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260726T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-26T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.25
+  },
+  {
+   "id": "3837-avgcpu-20260726T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-26T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260726T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-26T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260726T1615",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-26T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4595-avgcpu-20260727T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-27T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260727T1615",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-27T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4595-avgcpu-20260728T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-28T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260728T1615",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-28T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "3837-avgcpu-20260729T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-29T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260729T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-29T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260730T0215",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-30T02:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260730T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-30T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260730T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-30T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260730T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-30T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260731T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-31T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260731T1615",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-07-31T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4595-avgcpu-20260801T0215",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-01T02:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260801T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-01T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260801T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-01T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260802T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-02T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260802T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-02T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4595-avgcpu-20260802T1600",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-02T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260803T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-03T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260803T1615",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-03T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4595-avgcpu-20260804T0200",
+   "host": "4595.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-04T02:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "3837-avgcpu-20260804T1615",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-04T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260804T1615",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-04T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "3837-avgcpu-20260805T1600",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-05T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.25
+  },
+  {
+   "id": "4232-avgcpu-20260805T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-05T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.5
+  },
+  {
+   "id": "4232-avgcpu-20260806T1615",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-06T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  },
+  {
+   "id": "4232-avgcpu-20260808T1600",
+   "host": "4232.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-08T16:00:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.25
+  },
+  {
+   "id": "3837-avgcpu-20260810T1615",
+   "host": "3837.ldn.domain.net",
+   "metric": "Avg_CPU",
+   "onset": "2026-08-10T16:15:00+00:00",
+   "threshold": 80.0,
+   "lead_h": 3.75
+  }
+ ]
+}

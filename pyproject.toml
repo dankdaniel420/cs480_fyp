@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gradient-boosted-risk"
+version = "0.2.0"
+description = "AI-driven predictive production monitoring (CS480 / UBS Group Technology)"
+readme = "README.md"
+requires-python = ">=3.10"
+
+# Core dependencies only. `pip install -e .` should take seconds and run
+# anywhere - it must never pull a deep learning stack. Everything else is an
+# optional extra below.
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scikit-learn>=1.3",
+    "pyarrow>=14.0",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.30", "plotly>=5.18"]
+api = ["fastapi>=0.104", "uvicorn>=0.24", "pydantic>=2.0"]
+agents = ["langgraph>=0.2", "openai>=1.0"]
+blob = ["azure-storage-blob>=12.23"]  # --source blob
+dev = ["pytest>=7.0", "ruff>=0.1", "black>=23.0"]
+
+# Console commands, created by `pip install -e .`
+[project.scripts]
+# The two end-to-end runs. Start here.
+gbr-run-ubs = "gradient_boosted_risk.pipelines.ubs:main"
+gbr-run-smd = "gradient_boosted_risk.pipelines.smd:main"
+
+# Individual stages, for when you only want to redo one.
+gbr-ingest = "gradient_boosted_risk.data.ingest:main"
+gbr-features = "gradient_boosted_risk.features.pipeline:main"
+gbr-train = "gradient_boosted_risk.models.train:main"
+gbr-outages = "gradient_boosted_risk.analysis.outages:main"
+
+[tool.setuptools.packages.find]
+where = ["ml/gradient-boosted-risk/src"]
+
+[tool.pytest.ini_options]
+# The judge and data services each ship their own top-level `app` package, so
+# they cannot share one pytest process with each other. CI runs those two
+# suites in separate invocations; see .github/workflows/pull-request.yml.
+testpaths = ["ml/gradient-boosted-risk/tests", "services/ingestion_cleaning", "shared/forecaster/tests", "infra/local/messaging"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 128
+src = ["ml/gradient-boosted-risk/src"]
+# SCRUM-198's notebooks were saved with cells out of order (31 undefined names);
+# lint them again once they're re-run top to bottom.
+# Exploratory forecasting notebooks (SHAP, threshold eval, evaluation v3): kept as run, not lint-clean.
+extend-exclude = [
+    "ml/pyod/*.ipynb",
+    "ml/eval/*.ipynb",
+    "ml/forecasting/Evaluation_script_v3.ipynb",
+    "ml/forecasting/chronos2_eda_shap.ipynb",
+    "ml/forecasting/chronos2_threshold_eval.ipynb",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+# Each service's CI test job measures its own code with --cov; the tests
+# themselves don't count, and a run under the floor fails the job.
+[tool.coverage.run]
+omit = ["*/tests/*", "*/test_*.py", "*/conftest.py"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+skip_covered = true
